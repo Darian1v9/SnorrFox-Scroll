@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SnorrFox · Ein Jagdtag, von der Anfahrt bis zum Feuer</title>
-<meta name="description" content="SnorrFox vermittelt Jagden, Jagdreisen und Begehungsscheine in ausgewählten Revieren.">
+<title>SnorrFox · Stell deine Jagd zusammen, während du hinfährst</title>
+<meta name="description" content="SnorrFox vermittelt Jagden, Jagdreisen und Begehungsscheine. Stell deine Jagdreise Station für Station zusammen: Mitreisende, Anreise, Unterkunft, Ausrüstung, Wildart, Trophäe.">
 <link rel="icon" href="assets/logo-current.png">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -30,150 +30,167 @@
     --sc-accent-ink: #1a1307;
     --sc-font-display: "Archivo", system-ui, sans-serif;
     --sc-font-text:    "Source Serif 4", Georgia, serif;
-    --log-w: clamp(15rem, 18vw, 17.5rem);
+    --log-w: clamp(15.5rem, 18.5vw, 18rem);
   }
   html { background: var(--sc-canvas); color: var(--sc-ink); }
   body { margin: 0; font-family: var(--sc-font-text); }
+  :focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
 
   /* ---------- bar ---------- */
-  .bar {
-    position: fixed; inset: 0 0 auto 0; z-index: 70;
-    display: flex; align-items: center; gap: 1.25rem;
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 70; display: flex; align-items: center; gap: 1.25rem;
     padding: 1rem var(--sc-gutter);
-    background: linear-gradient(to bottom, color-mix(in oklab, var(--sc-canvas) 72%, transparent), transparent);
-  }
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--sc-canvas) 72%, transparent), transparent); }
   .mark { display: flex; align-items: center; gap: .6rem; color: var(--sc-ink); text-decoration: none; }
   .mark img { width: 34px; height: 34px; border-radius: 7px; }
   .mark span { font: 800 1.05rem/1 var(--sc-font-display); font-stretch: 112%; letter-spacing: .01em; text-transform: uppercase; }
   .bar__sp { flex: 1; }
   .lang { display: flex; border: 1px solid var(--sc-hairline-strong); border-radius: 999px; overflow: hidden; }
-  .lang button {
-    font: 700 .75rem/1 var(--sc-font-display); letter-spacing: .08em; padding: .55rem .8rem;
+  .lang button { font: 700 .75rem/1 var(--sc-font-display); letter-spacing: .08em; padding: .55rem .8rem;
     background: transparent; color: var(--sc-ink-soft); border: 0; cursor: pointer;
-    transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out);
-  }
+    transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out); }
   .lang button[aria-pressed="true"] { background: var(--sc-ink); color: var(--sc-canvas); }
-  .cta {
-    display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap;
+  .cta { display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap;
     font: 750 .92rem/1 var(--sc-font-display); font-stretch: 105%; letter-spacing: .01em;
     background: var(--sc-accent); color: var(--sc-accent-ink); text-decoration: none;
     padding: .85rem 1.15rem; border-radius: 999px; border: 0; cursor: pointer;
     box-shadow: 0 2px 6px hsl(30 60% 4% / .35), 0 10px 24px -10px hsl(30 60% 4% / .5);
-    transition: transform 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out);
-  }
+    transition: transform 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out); }
   .cta:hover { background: #e7b04a; }
   .cta:active { transform: scale(.97); }
-  :focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+  .cta--ghost { background: transparent; color: var(--sc-ink); border: 1px solid color-mix(in oklab, var(--sc-ink) 40%, transparent); box-shadow: none; }
+  .cta--ghost:hover { background: color-mix(in oklab, var(--sc-ink) 10%, transparent); }
 
   /* ---------- copy ---------- */
-  .h {
-    font-family: var(--sc-font-display); font-weight: 860; font-stretch: 72%; font-variation-settings: 'wdth' 72;
-    text-transform: uppercase; line-height: .9; letter-spacing: -.01em; margin: 0;
-    text-wrap: balance;
-  }
-  .h--xl { font-size: clamp(3rem, 1.4rem + 5.6vw, 6.6rem); }
-  .h--lg { font-size: clamp(2.4rem, 1.3rem + 4.2vw, 5.2rem); }
+  .h { font-family: var(--sc-font-display); font-weight: 860; font-stretch: 72%; font-variation-settings: 'wdth' 72;
+    text-transform: uppercase; line-height: .9; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+  .h--xl { font-size: clamp(2.8rem, 1.3rem + 5vw, 6rem); }
+  .h--lg { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.4rem); }
   .h--peak { font-size: clamp(3.4rem, 1.2rem + 8.6vw, 10rem); line-height: .86; }
-  .p { font-size: clamp(1.05rem, 1rem + .3vw, 1.3rem); line-height: 1.55; max-width: 34ch; margin: 1.1rem 0 0; color: var(--sc-ink); }
+  .p { font-size: clamp(1.02rem, .98rem + .3vw, 1.25rem); line-height: 1.55; max-width: 36ch; margin: .9rem 0 0; color: var(--sc-ink); }
   .p--soft { color: var(--sc-ink-soft); font-style: italic; }
-  .q { font-family: var(--sc-font-display); font-weight: 700; font-stretch: 100%; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); margin: 1.6rem 0 .6rem; }
+  .q { font-family: var(--sc-font-display); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); margin: 1.3rem 0 .55rem; }
+  .note { font-size: .92rem; font-style: italic; color: var(--sc-ink-soft); margin: .7rem 0 0; max-width: 40ch; }
 
-  .blk { position: absolute; max-width: min(40rem, 52vw); isolation: isolate; }
-  .blk::before { /* a scrim only where the type sits */
-    content: ""; position: absolute; z-index: -1; inset: -40% -35% -40% -25%;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--sc-canvas) 74%, transparent) 30%, color-mix(in oklab, var(--sc-canvas) 40%, transparent) 70%, transparent);
-    pointer-events: none; }
-  .blk--lb { left: var(--sc-gutter); bottom: clamp(3rem, 12vh, 8rem); }
-  .blk--lt { left: var(--sc-gutter); top: clamp(6.5rem, 18vh, 11rem); }
+  .blk { position: absolute; max-width: min(42rem, 54vw); isolation: isolate; }
+  .blk::before { content: ""; position: absolute; z-index: -1; inset: -35% -30% -35% -22%; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--sc-canvas) 76%, transparent) 30%, color-mix(in oklab, var(--sc-canvas) 42%, transparent) 70%, transparent); }
+  .blk--lb { left: var(--sc-gutter); bottom: clamp(2.5rem, 10vh, 7rem); }
+  .blk--lt { left: var(--sc-gutter); top: clamp(6rem, 15vh, 10rem); }
   .blk--peak { left: var(--sc-gutter); bottom: clamp(2.5rem, 8vh, 6rem); max-width: min(62rem, 70vw); }
   .blk--peak::before { inset: -30% -20% -30% -15%; }
   .blk--mid { left: var(--sc-gutter); top: 50%; translate: 0 -50%; }
 
   .scrim-l { position: absolute; inset: 0; background:
-      linear-gradient(90deg, color-mix(in oklab, var(--sc-canvas) 78%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 46%, transparent) 34%, transparent 60%),
+      linear-gradient(90deg, color-mix(in oklab, var(--sc-canvas) 80%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 48%, transparent) 36%, transparent 62%),
       linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 55%, transparent), transparent 40%); }
 
-  /* choice chips */
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .chip {
-    font: 650 .95rem/1 var(--sc-font-display); font-stretch: 100%;
-    padding: .75rem 1rem; min-height: 44px; border-radius: 999px; cursor: pointer;
-    color: var(--sc-ink); background: color-mix(in oklab, var(--sc-canvas) 55%, transparent);
-    border: 1px solid color-mix(in oklab, var(--sc-ink) 28%, transparent);
-    backdrop-filter: blur(6px);
-    transition: background-color 150ms var(--sc-ease-out), border-color 150ms var(--sc-ease-out), transform 120ms var(--sc-ease-out);
-  }
+  /* ---------- controls ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chip { font: 650 .93rem/1.15 var(--sc-font-display); text-align: left;
+    padding: .7rem .95rem; min-height: 44px; border-radius: 999px; cursor: pointer;
+    color: var(--sc-ink); background: color-mix(in oklab, var(--sc-canvas) 58%, transparent);
+    border: 1px solid color-mix(in oklab, var(--sc-ink) 28%, transparent); backdrop-filter: blur(6px);
+    transition: background-color 150ms var(--sc-ease-out), border-color 150ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
   .chip:hover { border-color: var(--sc-ink); }
   .chip:active { transform: scale(.97); }
   .chip[aria-pressed="true"] { background: var(--sc-ink); color: var(--sc-canvas); border-color: var(--sc-ink); }
+  .chip small { display: block; font: italic 400 .8rem/1.3 var(--sc-font-text); opacity: .8; margin-top: .15rem; }
+  .chips--big .chip { border-radius: 14px; padding: .8rem 1rem; }
 
-  .stepper { display: inline-flex; align-items: center; gap: .25rem; border: 1px solid color-mix(in oklab, var(--sc-ink) 28%, transparent); border-radius: 999px; padding: .2rem; background: color-mix(in oklab, var(--sc-canvas) 55%, transparent); }
-  .stepper button { width: 40px; height: 40px; border-radius: 999px; border: 0; background: transparent; color: var(--sc-ink); font: 700 1.2rem/1 var(--sc-font-display); cursor: pointer; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+  .stepper { display: inline-flex; align-items: center; gap: .2rem; border: 1px solid color-mix(in oklab, var(--sc-ink) 28%, transparent); border-radius: 999px; padding: .2rem; background: color-mix(in oklab, var(--sc-canvas) 58%, transparent); }
+  .stepper button { width: 42px; height: 42px; border-radius: 999px; border: 0; background: transparent; color: var(--sc-ink); font: 700 1.2rem/1 var(--sc-font-display); cursor: pointer; }
   .stepper button:hover { background: color-mix(in oklab, var(--sc-ink) 12%, transparent); }
-  .stepper output { min-width: 6.5rem; text-align: center; font: 650 .95rem/1 var(--sc-font-display); }
-  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-  .final-cta { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
-  .final-cta .cta { font-size: 1.05rem; padding: 1.05rem 1.5rem; }
-  .summary { margin-top: 1rem; max-width: 40ch; font-size: 1rem; }
-  .final-cta small { color: var(--sc-ink-soft); font-size: .95rem; font-style: italic; max-width: 26ch; line-height: 1.4; }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper output { min-width: 7.5rem; text-align: center; font: 650 .95rem/1 var(--sc-font-display); }
 
-  /* ---------- signature: the Jagdtagebuch ---------- */
-  .log {
-    position: fixed; z-index: 40; right: clamp(1rem, 2vw, 2rem); bottom: clamp(1rem, 4vh, 2.5rem);
-    width: var(--log-w); padding: 1.3rem 1.3rem 1.1rem;
-    background: #e9e1cc; color: #2a2417; border-radius: 3px;
+  /* signature 1: the car fills up */
+  .car { display: block; width: min(25rem, 100%); height: auto; margin: 1.1rem 0 .2rem; }
+  .car .seat { fill: transparent; stroke: color-mix(in oklab, var(--sc-ink) 55%, transparent); stroke-width: 2; transition: fill 220ms var(--sc-ease-out), stroke 220ms var(--sc-ease-out); }
+  .car .seat.h { fill: var(--sc-accent); stroke: var(--sc-accent); }
+  .car .seat.g { fill: var(--sc-ink); stroke: var(--sc-ink); }
+  .car .body { fill: none; stroke: var(--sc-ink); stroke-width: 2.5; stroke-linejoin: round; }
+  .car .wheel { fill: var(--sc-canvas); stroke: var(--sc-ink); stroke-width: 2.5; }
+  .legend { display: flex; gap: 1rem; font: 600 .8rem/1 var(--sc-font-display); color: var(--sc-ink-soft); }
+  .legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+  .extra-car { font: italic .9rem/1.3 var(--sc-font-text); color: var(--sc-ink-soft); min-height: 1.2em; margin: .3rem 0 0; }
+
+  /* game cards */
+  .game { display: grid; grid-template-columns: repeat(3, minmax(0, 8.2rem)); gap: .5rem; }
+  .game button { position: relative; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; cursor: pointer;
+    aspect-ratio: 4 / 3; background: var(--sc-surface); color: var(--sc-ink); transition: border-color 150ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .game button:active { transform: scale(.97); }
+  .game img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.9); }
+  .game span { position: absolute; inset: auto 0 0 0; padding: .9rem .5rem .4rem; font: 700 .8rem/1.1 var(--sc-font-display); text-align: left;
+    background: linear-gradient(to top, hsl(140 20% 6% / .9), transparent); }
+  .game button[aria-pressed="true"] { border-color: var(--sc-accent); }
+  .game button[aria-pressed="true"] span::before { content: "✓ "; color: var(--sc-accent); }
+  .game .any { display: grid; place-items: center; background: color-mix(in oklab, var(--sc-canvas) 60%, transparent); border-color: color-mix(in oklab, var(--sc-ink) 28%, transparent); }
+  .game .any span { position: static; background: none; padding: 0; text-align: center; }
+
+  /* finale summary */
+  .sum { margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; font-size: .98rem; max-width: 34rem; }
+  .sum dt { font: 700 .72rem/1.6 var(--sc-font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .sum dd { margin: 0; }
+  .final-cta { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; }
+  .final-cta .cta { font-size: 1.05rem; padding: 1.05rem 1.5rem; }
+  .zero { font-style: italic; color: #f0c27a; font-size: .95rem; margin: .8rem 0 0; max-width: 40ch; }
+
+  /* ---------- signature 2: the hunting log counts matches ---------- */
+  .log { position: fixed; z-index: 40; right: clamp(1rem, 2vw, 2rem); bottom: clamp(1rem, 4vh, 2.5rem);
+    width: var(--log-w); padding: 1.2rem 1.3rem 1rem; background: #e9e1cc; color: #2a2417; border-radius: 3px;
     box-shadow: 0 1px 2px hsl(30 40% 5% / .35), 0 18px 40px -14px hsl(30 40% 5% / .7);
-    background-image:
-      repeating-linear-gradient(to bottom, transparent 0 1.62rem, hsl(150 25% 30% / .16) 1.62rem calc(1.62rem + 1px)),
+    background-image: repeating-linear-gradient(to bottom, transparent 0 1.55rem, hsl(150 25% 30% / .16) 1.55rem calc(1.55rem + 1px)),
       radial-gradient(120% 80% at 0% 0%, hsl(40 40% 96% / .5), transparent 60%);
-    rotate: -1deg;
-  }
-  .log__clock { font-variation-settings: 'wdth' 80; }
-  .log::before { /* elastic band */
-    content: ""; position: absolute; top: -4px; bottom: -4px; right: 2.1rem; width: 7px; border-radius: 3px;
-    background: #2f4a36; box-shadow: inset 0 0 0 1px hsl(0 0% 0% / .15);
-  }
+    rotate: -1deg; }
+  .log::before { content: ""; position: absolute; top: -4px; bottom: -4px; right: 2.1rem; width: 7px; border-radius: 3px; background: #2f4a36; }
   .log__hd { display: flex; justify-content: space-between; align-items: baseline; padding-right: 1.6rem; }
   .log__ttl { font: 800 .72rem/1 var(--sc-font-display); letter-spacing: .16em; text-transform: uppercase; color: #5a4f36; }
-  .log__clock { font: 820 2.6rem/1 var(--sc-font-display); font-stretch: 82%; font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: #1f2a20; margin: .55rem 0 .7rem; }
-  .log ol { list-style: none; margin: 0; padding: 0 1.5rem 0 0; }
-  .log li {
-    display: grid; grid-template-columns: 2.6rem 1fr; gap: .35rem;
-    font: italic 400 .98rem/1.62rem var(--sc-font-text); min-height: 1.62rem;
-    clip-path: inset(0 100% 0 0); transition: clip-path 900ms var(--sc-ease-out);
-  }
+  .log__clock { font: 820 2.3rem/1 var(--sc-font-display); font-stretch: 82%; font-variation-settings: 'wdth' 80; font-variant-numeric: tabular-nums; color: #1f2a20; margin: .45rem 0 .2rem; }
+  .log__count { font: 750 .95rem/1.3 var(--sc-font-display); color: #7a4d0c; margin: 0 0 .45rem; padding-right: 1.6rem; }
+  .log__count b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .log ol { list-style: none; margin: 0; padding: 0 1.4rem 0 0; }
+  .log li { display: grid; grid-template-columns: 4.3rem 1fr; gap: .3rem; font: italic 400 .93rem/1.55rem var(--sc-font-text); min-height: 1.55rem;
+    clip-path: inset(0 100% 0 0); transition: clip-path 800ms var(--sc-ease-out); }
   .log li.on { clip-path: inset(0 0 0 0); }
-  .log li time { font: 700 .78rem/1.62rem var(--sc-font-display); font-variant-numeric: tabular-nums; color: #7b6a45; font-style: normal; }
+  .log li i { font: 700 .68rem/1.55rem var(--sc-font-display); letter-spacing: .08em; text-transform: uppercase; color: #7b6a45; font-style: normal; }
   .log li b { font-weight: 600; color: #7a4d0c; }
-  .log li.peak span { text-decoration: underline; text-decoration-color: #c88d22; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  /* the variant clips the page itself drives */
+  .sc-world__seg > video.var { z-index: 2; opacity: 0; transition: opacity 180ms linear; }
+  .sc-world__seg > video.var.on { opacity: 1; }
 
   @media (max-width: 860px) {
     .bar { gap: .6rem; padding: .7rem 1rem; }
     .mark span { display: none; }
     .bar .cta { padding: .7rem .9rem; font-size: .85rem; }
-    .blk, .blk--peak { max-width: none; left: 1.15rem; right: 1.15rem; }
-    .blk--lt, .blk--peak { top: auto; bottom: 7.5rem; }
-    .blk--lb { bottom: 7.5rem; }
-    .blk--mid { top: auto; bottom: 7.5rem; translate: none; }
-    .h--xl { font-size: clamp(2.6rem, 11vw, 3.6rem); }
-    .h--lg { font-size: clamp(2.2rem, 9.5vw, 3rem); }
+    .blk, .blk--peak { max-width: none; left: 1rem; right: 1rem; }
+    .blk--lt, .blk--peak, .blk--lb { top: auto; bottom: 5.4rem; }
+    .blk--mid { top: auto; bottom: 5.4rem; translate: none; }
+    .h--xl { font-size: clamp(2.3rem, 10vw, 3.2rem); }
+    .h--lg { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
     .h--peak { font-size: clamp(2.9rem, 13vw, 4rem); }
-    .p { font-size: 1.02rem; }
-    .scrim-l { background: linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 92%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 70%, transparent) 38%, transparent 66%); }
-    /* the log becomes a slim strip at the foot of the screen */
-    .log { top: auto; bottom: .8rem; left: .8rem; right: .8rem; width: auto; translate: none; rotate: none;
-      padding: .55rem .9rem; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; }
-    .log::before { display: none; }
+    .p { font-size: .98rem; margin-top: .6rem; }
+    .q { margin: .8rem 0 .4rem; }
+    .chip { padding: .6rem .8rem; font-size: .86rem; min-height: 40px; }
+    .chip small { display: none; }
+    .car { width: min(17rem, 80%); margin: .6rem 0 0; }
+    .game { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sum { font-size: .9rem; }
+    .scrim-l { background: linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 94%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 74%, transparent) 45%, transparent 78%); }
+    .log { top: auto; bottom: .6rem; left: .6rem; right: .6rem; width: auto; rotate: none; padding: .45rem .8rem;
+      display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: .7rem; }
+    .log::before, .log__ttl { display: none; }
     .log__hd { display: contents; }
-    .log__ttl { display: none; }
-    .log__clock { font-size: 1.6rem; margin: 0; }
-    .log ol { height: 1.62rem; overflow: hidden; position: relative; }
-    .log li { position: absolute; inset: 0; opacity: 0; transition: opacity 300ms var(--sc-ease-out); clip-path: none; grid-template-columns: 1fr; }
-    .log li time { display: none; }
+    .log__clock { font-size: 1.45rem; margin: 0; }
+    .log__count { margin: 0; padding: 0; font-size: .8rem; white-space: nowrap; }
+    .log__count b { font-size: 1rem; }
+    .log ol { height: 1.55rem; overflow: hidden; position: relative; padding: 0; }
+    .log li { position: absolute; inset: 0; opacity: 0; clip-path: none; transition: opacity 300ms var(--sc-ease-out); grid-template-columns: 1fr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log li i { display: none; }
     .log li.cur { opacity: 1; }
   }
-  @media (prefers-reduced-motion: reduce) { .log li { transition: none; } }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .log li, .car .seat { transition: none; } }
 </style>
 </head>
 <body>
@@ -182,21 +199,33 @@
 <div class="sc-grain" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="mark" href="#" aria-label="SnorrFox"><img src="assets/logo-current.png" alt=""><span>SnorrFox</span></a>
+  <a class="mark" href="../" aria-label="SnorrFox"><img src="assets/logo-current.png" alt=""><span>SnorrFox</span></a>
   <div class="bar__sp"></div>
   <div class="lang" role="group" aria-label="Sprache / Language">
     <button type="button" data-lang="de" aria-pressed="true">DE</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
-  <a class="cta" href="#" data-find><span data-i="cta">Revier finden</span></a>
+  <a class="cta" href="#" data-find><span data-i="ctaShort">Reviere finden</span></a>
 </header>
 
 <div data-sc-mode="worldflight" role="main" data-sc-seam="0.16" data-sc-lerp="0.12">
 
   <div data-sc-world>
-    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Ankunft">
-      <img class="sc-world__poster" src="assets/p1.webp" alt="" decoding="async">
-      <video data-sc-src="assets/leg1.mp4" data-sc-src-mobile="assets/leg1-m.mp4" muted playsinline></video>
+    <div data-sc-segment data-sc-w="1.5" data-sc-waypoint="Abfahrt">
+      <img class="sc-world__poster" src="assets/p-l1.webp" alt="" decoding="async">
+      <video data-sc-src="assets/v-l1.mp4" data-sc-src-mobile="assets/v-l1-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.4" data-sc-waypoint="Anreise" data-variant="travel">
+      <img class="sc-world__poster" src="assets/p-bcar.webp" alt="" decoding="async">
+      <video data-sc-src="assets/v-bcar.mp4" data-sc-src-mobile="assets/v-bcar-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.4" data-sc-waypoint="Unterkunft" data-variant="stay">
+      <img class="sc-world__poster" src="assets/p-hrev.webp" alt="" decoding="async">
+      <video data-sc-src="assets/v-hrev.mp4" data-sc-src-mobile="assets/v-hrev-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Hütte" data-variant="inside">
+      <img class="sc-world__poster" src="assets/p-inrev.webp" alt="" decoding="async">
+      <video data-sc-src="assets/v-inrev.mp4" data-sc-src-mobile="assets/v-inrev-m.mp4" muted playsinline></video>
     </div>
     <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Ausrüstung">
       <img class="sc-world__poster" src="assets/p2.webp" alt="" decoding="async">
@@ -214,11 +243,11 @@
       <img class="sc-world__poster" src="assets/p5.webp" alt="" decoding="async">
       <video data-sc-src="assets/leg5.mp4" data-sc-src-mobile="assets/leg5-m.mp4" muted playsinline></video>
     </div>
-    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Ankommen">
+    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Abend">
       <img class="sc-world__poster" src="assets/p6.webp" alt="" decoding="async">
       <video data-sc-src="assets/leg6.mp4" data-sc-src-mobile="assets/leg6-m.mp4" muted playsinline></video>
     </div>
-    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Abend">
+    <div data-sc-segment data-sc-w="1.2" data-sc-waypoint="Lodge">
       <img class="sc-world__poster" src="assets/p7.webp" alt="" decoding="async">
       <video data-sc-src="assets/leg7.mp4" data-sc-src-mobile="assets/leg7-m.mp4" muted playsinline></video>
     </div>
@@ -227,245 +256,438 @@
   <div data-sc-world-copy>
     <div class="sc-world__scrim scrim-l"></div>
 
+    <!-- 1 · the car -->
     <div class="blk blk--lb" data-sc-copy data-sc-window="hero">
-      <h1 class="h h--xl" data-i="h1">Ein Jagdtag beginnt im Dunkeln.</h1>
-      <p class="p" data-i="h1p">SnorrFox vermittelt Jagden, Jagdreisen und Begehungsscheine in ausgewählten Revieren. Hier ist ein ganzer Tag davon, von der Anfahrt bis zum Feuer am Abend.</p>
-    </div>
-
-    <div class="blk blk--lt" data-sc-copy data-sc-window="0.095 0.255">
-      <h2 class="h h--lg" data-i="eq">Alles liegt bereit.</h2>
-      <p class="q" id="q-art" data-i="eqq">Wie willst du jagen?</p>
-      <div class="chips" role="group" aria-labelledby="q-art" data-pick="art">
-        <button type="button" class="chip" data-v="ansitz" aria-pressed="true" data-i="art_ansitz">Ansitz</button>
-        <button type="button" class="chip" data-v="pirsch" aria-pressed="false" data-i="art_pirsch">Pirsch</button>
-        <button type="button" class="chip" data-v="drueckjagd" aria-pressed="false" data-i="art_drueck">Drückjagd</button>
+      <h1 class="h h--xl" data-i="h1">Erst einladen, dann losfahren.</h1>
+      <p class="p" data-i="h1p">Stell deine Jagdreise unterwegs zusammen. Wer fährt mit?</p>
+      <svg class="car" viewBox="0 0 400 150" aria-hidden="true">
+        <path class="body" d="M12 108 L12 82 Q12 72 24 70 L92 64 L132 30 Q138 24 148 24 L232 24 Q242 24 246 34 L258 64 L258 108 Z M258 70 L380 70 Q388 70 388 78 L388 108 L258 108"/>
+        <rect class="seat" x="150" y="36" width="34" height="26" rx="6"/>
+        <rect class="seat" x="196" y="36" width="34" height="26" rx="6"/>
+        <rect class="seat" x="104" y="74" width="34" height="26" rx="6"/>
+        <rect class="seat" x="150" y="74" width="34" height="26" rx="6"/>
+        <rect class="seat" x="196" y="74" width="34" height="26" rx="6"/>
+        <circle class="wheel" cx="78" cy="112" r="20"/><circle class="wheel" cx="320" cy="112" r="20"/>
+      </svg>
+      <div class="legend"><span><i style="background:var(--sc-accent)"></i><span data-i="legH">Jäger</span></span><span><i style="background:var(--sc-ink)"></i><span data-i="legG">Begleitung</span></span></div>
+      <div class="row" style="margin-top:.8rem">
+        <div class="stepper" role="group" data-i-aria="hunters" aria-label="Jäger">
+          <button type="button" data-step="h:-1" aria-label="−">−</button><output id="o-h" aria-live="polite"></output><button type="button" data-step="h:1" aria-label="+">+</button>
+        </div>
+        <div class="stepper" role="group" data-i-aria="guests" aria-label="Begleitpersonen">
+          <button type="button" data-step="g:-1" aria-label="−">−</button><output id="o-g" aria-live="polite"></output><button type="button" data-step="g:1" aria-label="+">+</button>
+        </div>
       </div>
+      <p class="extra-car" id="extraCar"></p>
     </div>
 
-    <div class="blk blk--lb" data-sc-copy data-sc-window="0.275 0.345">
+    <!-- 2 · where & when -->
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.07 0.118">
+      <h2 class="h h--lg" data-i="whereH">Wohin geht's?</h2>
+      <div class="chips" role="group" data-pick="land"></div>
+      <p class="q" data-i="whenQ">Wann?</p>
+      <div class="chips" role="group" data-pick="season"></div>
+    </div>
+
+    <!-- 3 · travel (the film follows the choice) -->
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.122 0.215">
+      <h2 class="h h--lg" data-i="travelH">Wie kommt ihr hin?</h2>
+      <div class="chips chips--big" role="group" data-pick="travel"></div>
+      <p class="note" data-i="travelNote">Wähl um und schau, wie sich der Weg ändert.</p>
+    </div>
+
+    <!-- 4 · where you sleep -->
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.228 0.327">
+      <h2 class="h h--lg" data-i="stayH">Wo schlaft ihr?</h2>
+      <div class="chips chips--big" role="group" data-pick="stay"></div>
+    </div>
+
+    <!-- 5 · gear -->
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.37 0.482">
+      <h2 class="h h--lg" data-i="gearH">Alles liegt bereit.</h2>
+      <p class="q" data-i="artQ">Wie willst du jagen?</p>
+      <div class="chips" role="group" data-pick="art"></div>
+      <p class="q" data-i="weaponQ">Waffe</p>
+      <div class="chips" role="group" data-pick="weapon"></div>
+      <p class="q" data-i="guideQ">Jagdführer</p>
+      <div class="chips" role="group" data-pick="guide"></div>
+    </div>
+
+    <div class="blk blk--lb" data-sc-copy data-sc-window="0.48 0.562">
       <p class="p p--soft" data-i="pirsch">Zwanzig Minuten vor Sonnenaufgang. Ab hier kein Wort mehr.</p>
     </div>
 
-    <div class="blk blk--peak" data-sc-copy data-sc-window="0.385 0.49 0.25 0.3">
+    <div class="blk blk--peak" data-sc-copy data-sc-window="0.565 0.635 0.25 0.3">
       <h2 class="h h--peak" data-i="peak">Und dann kommt der Morgen.</h2>
       <p class="p p--soft" data-i="peakp">Dafür fährt man um vier los.</p>
     </div>
 
-    <div class="blk blk--lt" data-sc-copy data-sc-window="0.50 0.595">
-      <h2 class="h h--lg" data-i="wild">Was steht heute?</h2>
-      <p class="q" id="q-wild" data-i="wildq">Deine Wildart</p>
-      <div class="chips" role="group" aria-labelledby="q-wild" data-pick="wild">
-        <button type="button" class="chip" data-v="rotwild" aria-pressed="true" data-i="w_rot">Rothirsch</button>
-        <button type="button" class="chip" data-v="rehwild" aria-pressed="false" data-i="w_reh">Rehbock</button>
-        <button type="button" class="chip" data-v="schwarzwild" aria-pressed="false" data-i="w_sau">Schwarzwild</button>
-        <button type="button" class="chip" data-v="gamswild" aria-pressed="false" data-i="w_gams">Gams</button>
-      </div>
+    <!-- 6 · game -->
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.645 0.722">
+      <h2 class="h h--lg" data-i="wildH">Was steht heute?</h2>
+      <p class="q" data-i="wildQ">Deine Wildart</p>
+      <div class="game" role="group" data-pick="wild"></div>
     </div>
 
-    <div class="blk blk--mid" data-sc-copy data-sc-window="0.61 0.72">
+    <!-- 7 · the moment & trophy class -->
+    <div class="blk blk--mid" data-sc-copy data-sc-window="0.727 0.816">
       <h2 class="h h--lg" data-i="mom">Ruhig atmen.</h2>
-      <p class="p" data-i="momp">Der Moment gehört dir. Revier, Termin und Unterkunft haben wir vorher geklärt.</p>
+      <p class="p" data-i="momp">Der Moment gehört dir. Vorher legst du nur fest, worauf.</p>
+      <p class="q" data-i="trophyQ">Trophäenklasse</p>
+      <div class="chips" role="group" data-pick="trophy"></div>
     </div>
 
-    <div class="blk blk--lt" data-sc-copy data-sc-window="0.885 1 0.3 0">
+    <!-- 8 · evening: prep, summary, search -->
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.9 1 0.3 0">
       <h2 class="h h--lg" data-i="fin">Abends, wenn der Ofen knackt.</h2>
-      <p class="q" data-i="finq">Wer kommt mit, wo schlaft ihr?</p>
-      <div class="row">
-        <div class="stepper" role="group" aria-label="Personen">
-          <button type="button" data-step="-1" aria-label="weniger">−</button>
-          <output id="pers" aria-live="polite"></output>
-          <button type="button" data-step="1" aria-label="mehr">+</button>
-        </div>
-        <div class="chips" role="group" aria-label="Unterkunft" data-pick="stay">
-          <button type="button" class="chip" data-v="revier" aria-pressed="true" data-i="s_rev">Im Revier</button>
-          <button type="button" class="chip" data-v="naehe" aria-pressed="false" data-i="s_near">In der Nähe</button>
-        </div>
-      </div>
+      <p class="q" data-i="prepQ">Und die Trophäe?</p>
+      <div class="chips" role="group" data-pick="prep"></div>
+      <dl class="sum" id="sum"></dl>
       <div class="final-cta">
-        <a class="cta" href="#" data-find><span data-i="cta">Revier finden</span></a>
-        <small data-i="finsm">Auch Dauerjagden: Begehungsscheine in Revieren in deiner Gegend.</small>
+        <a class="cta" href="#" data-find id="findBig"></a>
+        <button type="button" class="cta cta--ghost" id="restart" data-i="restart">Von vorn</button>
       </div>
-      <p class="p p--soft summary" id="summary" aria-live="polite" hidden></p>
+      <p class="zero" id="zero" hidden></p>
     </div>
   </div>
 
   <div data-sc-spacer aria-hidden="true"></div>
 </div>
 
-<aside class="log" aria-label="Jagdtagebuch">
-  <div class="log__hd">
-    <span class="log__ttl" data-i="logt">Jagdtagebuch</span>
-  </div>
-  <div class="log__clock" aria-hidden="true">04:52</div>
-  <ol>
-    <li data-at="0.01"><time>04:52</time><span data-i="l1">Ankunft am Revier</span></li>
-    <li data-at="0.17"><time>05:10</time><span><span data-i="l2">Ausrüstung:</span> <b data-out="art"></b></span></li>
-    <li data-at="0.28"><time>05:41</time><span data-i="l3">Pirsch zum Hochsitz</span></li>
-    <li data-at="0.41" class="peak"><time>06:58</time><span data-i="l4">Sonnenaufgang</span></li>
-    <li data-at="0.52"><time>07:16</time><span><span data-i="l5">Anblick:</span> <b data-out="wild"></b></span></li>
-    <li data-at="0.63"><time>07:24</time><span data-i="l6">Ruhe. Atmen.</span></li>
-    <li data-at="0.90"><time>20:10</time><span><b data-out="pers"></b>, <b data-out="stay"></b></span></li>
-  </ol>
+<aside class="log" aria-label="Deine Jagd">
+  <div class="log__hd"><span class="log__ttl" data-i="logT">Deine Jagd</span></div>
+  <div class="log__clock" aria-hidden="true">04:10</div>
+  <p class="log__count" aria-live="polite" id="count"></p>
+  <ol id="logList"></ol>
 </aside>
 
+<script src="assets/rr-data.js"></script>
 <script src="scrollcraft.js"></script>
 <script>
 (function () {
-  // Where "Revier finden" goes. Replace with the search page of the prototype.
-  // Empty until the platform's search page exists: the button then shows the assembled search.
-  var SEARCH_URL = '';
+  // Where the search lives. On snorrfox.de the prototype sits one folder up.
+  var SEARCH_URL = /github\.io$/.test(location.hostname) ? '' : '../index.html';
 
   var T = {
     de: {
-      cta: 'Revier finden',
-      h1: 'Ein Jagdtag beginnt im Dunkeln.',
-      h1p: 'SnorrFox vermittelt Jagden, Jagdreisen und Begehungsscheine in ausgewählten Revieren. Hier ist ein ganzer Tag davon, von der Anfahrt bis zum Feuer am Abend.',
-      eq: 'Alles liegt bereit.', eqq: 'Wie willst du jagen?',
-      art_ansitz: 'Ansitz', art_pirsch: 'Pirsch', art_drueck: 'Drückjagd',
-      pirsch: 'Zwanzig Minuten vor Sonnenaufgang. Ab hier kein Wort mehr.',
-      peak: 'Und dann kommt der Morgen.', peakp: 'Dafür fährt man um vier los.',
-      wild: 'Was steht heute?', wildq: 'Deine Wildart',
-      w_rot: 'Rothirsch', w_reh: 'Rehbock', w_sau: 'Schwarzwild', w_gams: 'Gams',
-      mom: 'Ruhig atmen.', momp: 'Der Moment gehört dir. Revier, Termin und Unterkunft haben wir vorher geklärt.',
-      fin: 'Abends, wenn der Ofen knackt.', finq: 'Wer kommt mit, wo schlaft ihr?',
-      s_rev: 'Im Revier', s_near: 'In der Nähe',
-      finsm: 'Auch Dauerjagden: Begehungsscheine in Revieren in deiner Gegend.',
-      logt: 'Jagdtagebuch',
-      l1: 'Ankunft am Revier', l2: 'Ausrüstung:', l3: 'Pirsch zum Hochsitz', l4: 'Sonnenaufgang',
-      l5: 'Anblick:', l6: 'Ruhe. Atmen.',
-      pers1: '1 Jäger', persN: '{n} Jäger',
-      stay_revier: 'Unterkunft im Revier', stay_naehe: 'Unterkunft in der Nähe',
-      title: 'SnorrFox · Ein Jagdtag, von der Anfahrt bis zum Feuer',
-      sumpre: 'Deine Suche:', sumpost: 'Die Revier-Suche wird gerade mit der Plattform verknüpft.'
+      title: 'SnorrFox · Stell deine Jagd zusammen, während du hinfährst',
+      ctaShort: 'Reviere finden', h1: 'Erst einladen, dann losfahren.', h1p: 'Stell deine Jagdreise unterwegs zusammen. Wer fährt mit?',
+      legH: 'Jäger', legG: 'Begleitung', hunters: 'Jäger', guests: 'Begleitpersonen',
+      hN: '{n} Jäger', gN: '{n} Begleitung', g0: 'keine Begleitung',
+      moreCars: 'Ab {n} Personen fahrt ihr mit zwei Autos.',
+      whereH: "Wohin geht's?", whenQ: 'Wann?', any: 'Egal', anyLand: 'Egal wohin', anyTime: 'Egal wann',
+      Polen: 'Polen', Ungarn: 'Ungarn', Tschechien: 'Tschechien',
+      spring: 'Frühjahr', summer: 'Sommer', autumn: 'Herbst', winter: 'Winter',
+      travelH: 'Wie kommt ihr hin?', travelNote: 'Wähl um und schau, wie sich der Weg ändert.',
+      t_auto: 'Mit dem eigenen Auto', t_auto_s: 'Ihr fahrt selbst', t_shuttle: 'Shuttle', t_shuttle_s: 'Von uns gebucht, Waffentransport möglich', t_flug: 'Flug + Transfer', t_flug_s: 'Wir holen euch am Flughafen ab',
+      stayH: 'Wo schlaft ihr?', s_revier: 'Jagdhütte im Revier', s_revier_s: 'Vom Revier gestellt, oft mit Verpflegung', s_naehe: 'Unterkunft in der Nähe', s_naehe_s: 'Hotel oder Ferienwohnung, selbst gebucht', s_any: 'Egal', s_any_s: 'Entscheide ich später',
+      gearH: 'Alles liegt bereit.', artQ: 'Wie willst du jagen?', weaponQ: 'Waffe', guideQ: 'Jagdführer',
+      Ansitzjagd: 'Ansitz', Pirschjagd: 'Pirsch', 'Drückjagd': 'Drückjagd', Treibjagd: 'Treibjagd',
+      w_eigen: 'Eigene Waffe', w_leih: 'Leihwaffe vor Ort', gd_nein: 'Ohne Jagdführer', gd_ja: 'Persönlicher Jagdführer',
+      pirsch: 'Zwanzig Minuten vor Sonnenaufgang. Ab hier kein Wort mehr.', peak: 'Und dann kommt der Morgen.', peakp: 'Dafür fährt man um vier los.',
+      wildH: 'Was steht heute?', wildQ: 'Deine Wildart', anyWild: 'Egal',
+      Schwarzwild: 'Schwarzwild', Rotwild: 'Rotwild', Rehwild: 'Rehwild', Niederwild: 'Niederwild', Fuchs: 'Fuchs',
+      mom: 'Ruhig atmen.', momp: 'Der Moment gehört dir. Vorher legst du nur fest, worauf.', trophyQ: 'Trophäenklasse',
+      tr_ohne: 'Ohne Trophäe', tr_1: 'Bronze', tr_2: 'Silber', tr_3: 'Gold',
+      fin: 'Abends, wenn der Ofen knackt.', prepQ: 'Und die Trophäe?',
+      p_none: 'Bleibt im Revier', p_abkochen: 'Abkochen', p_brett: 'Auf Brett', p_kopf: 'Kopfpräparat',
+      restart: 'Von vorn', logT: 'Deine Jagd',
+      count0: '{b} Revier passt', count0b: 'Kein', count1: '{b} Revier passt', countN: '{b} Reviere passen',
+      find0: 'Suche ansehen', find1: 'Das passende Revier ansehen', findN: 'Die {n} passenden Reviere ansehen',
+      zero: 'Mit dieser Auswahl gibt es gerade kein Revier. Stell oben etwas auf „Egal“, dann wird die Liste wieder länger.',
+      noSearch: 'Die Revier-Suche läuft auf snorrfox.de.',
+      L_people: 'Mit', L_where: 'Ziel', L_travel: 'Anreise', L_stay: 'Schlafen', L_gear: 'Jagd', L_wild: 'Wild', L_trophy: 'Trophäe', L_prep: 'Präparat',
+      sep: ', ', anywhere: 'egal wohin', anytime: 'egal wann', anyArt: 'jede Jagdart', anyGame: 'jedes Wild', anyTrophy: 'egal'
     },
     en: {
-      cta: 'Find a hunt',
-      h1: 'A hunting day starts in the dark.',
-      h1p: 'SnorrFox arranges hunts, hunting trips and season permits on hand-picked estates. This is one whole day of it, from the drive in to the fire at night.',
-      eq: 'Everything’s laid out.', eqq: 'How do you want to hunt?',
-      art_ansitz: 'High seat', art_pirsch: 'Stalking', art_drueck: 'Driven hunt',
-      pirsch: 'Twenty minutes before sunrise. Not another word from here.',
-      peak: 'And then the morning comes.', peakp: 'This is why you leave at four.',
-      wild: 'What’s out there today?', wildq: 'Your game',
-      w_rot: 'Red stag', w_reh: 'Roe buck', w_sau: 'Wild boar', w_gams: 'Chamois',
-      mom: 'Breathe. Steady.', momp: 'The moment is yours. The estate, the dates and the bed were settled before.',
-      fin: 'At night, when the stove crackles.', finq: 'Who’s coming, where do you sleep?',
-      s_rev: 'On the estate', s_near: 'Nearby',
-      finsm: 'Season permits too: long-term hunting rights on estates near you.',
-      logt: 'Hunting log',
-      l1: 'Arrived at the estate', l2: 'Gear:', l3: 'Walked to the high seat', l4: 'Sunrise',
-      l5: 'Sighted:', l6: 'Quiet. Breathe.',
-      pers1: '1 hunter', persN: '{n} hunters',
-      stay_revier: 'staying on the estate', stay_naehe: 'staying nearby',
-      title: 'SnorrFox · A hunting day, from the drive in to the fire',
-      sumpre: 'Your search:', sumpost: 'The estate search is being connected to the platform.'
+      title: 'SnorrFox · Build your hunt on the way there',
+      ctaShort: 'Find a hunt', h1: 'Load up first, then drive.', h1p: 'Put your hunting trip together on the way. Who is coming?',
+      legH: 'Hunters', legG: 'Companions', hunters: 'Hunters', guests: 'Companions',
+      hN: '{n} hunter(s)', gN: '{n} companion(s)', g0: 'no companions',
+      moreCars: 'From {n} people on you take two cars.',
+      whereH: 'Where to?', whenQ: 'When?', any: 'Any', anyLand: 'Anywhere', anyTime: 'Any time',
+      Polen: 'Poland', Ungarn: 'Hungary', Tschechien: 'Czechia',
+      spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter',
+      travelH: 'How do you get there?', travelNote: 'Switch and watch the road change.',
+      t_auto: 'By your own car', t_auto_s: 'You drive yourselves', t_shuttle: 'Shuttle', t_shuttle_s: 'Booked by us, rifle transport possible', t_flug: 'Flight + transfer', t_flug_s: 'We pick you up at the airport',
+      stayH: 'Where do you sleep?', s_revier: 'Hunting lodge on the estate', s_revier_s: 'Provided by the estate, often with meals', s_naehe: 'Somewhere nearby', s_naehe_s: 'Hotel or holiday flat, booked yourself', s_any: 'Any', s_any_s: 'I will decide later',
+      gearH: 'Everything is laid out.', artQ: 'How do you want to hunt?', weaponQ: 'Rifle', guideQ: 'Guide',
+      Ansitzjagd: 'High seat', Pirschjagd: 'Stalking', 'Drückjagd': 'Driven hunt', Treibjagd: 'Small-game drive',
+      w_eigen: 'Own rifle', w_leih: 'Rental rifle on site', gd_nein: 'No guide', gd_ja: 'Personal guide',
+      pirsch: 'Twenty minutes before sunrise. Not another word from here.', peak: 'And then the morning comes.', peakp: 'This is why you leave at four.',
+      wildH: "What's out there today?", wildQ: 'Your game', anyWild: 'Any',
+      Schwarzwild: 'Wild boar', Rotwild: 'Red deer', Rehwild: 'Roe deer', Niederwild: 'Small game', Fuchs: 'Fox',
+      mom: 'Breathe. Steady.', momp: 'The moment is yours. You only decide beforehand what for.', trophyQ: 'Trophy class',
+      tr_ohne: 'No trophy', tr_1: 'Bronze', tr_2: 'Silver', tr_3: 'Gold',
+      fin: 'At night, when the stove crackles.', prepQ: 'And the trophy?',
+      p_none: 'Stays on the estate', p_abkochen: 'Boiled', p_brett: 'On a plaque', p_kopf: 'Head mount',
+      restart: 'Start over', logT: 'Your hunt',
+      count0: '{b} estate matches', count0b: 'No', count1: '{b} estate matches', countN: '{b} estates match',
+      find0: 'Open the search', find1: 'See the matching estate', findN: 'See the {n} matching estates',
+      zero: 'Nothing matches this right now. Set something above back to “Any” and the list grows again.',
+      noSearch: 'The estate search runs on snorrfox.de.',
+      L_people: 'With', L_where: 'Where', L_travel: 'Travel', L_stay: 'Sleep', L_gear: 'Hunt', L_wild: 'Game', L_trophy: 'Trophy', L_prep: 'Mount',
+      sep: ', ', anywhere: 'anywhere', anytime: 'any time', anyArt: 'any method', anyGame: 'any game', anyTrophy: 'any'
     }
   };
 
-  var state = { lang: 'de', art: 'ansitz', wild: 'rotwild', stay: 'revier', pers: 2 };
+  /* options per station: [value, label key, sub-label key] */
+  var OPT = {
+    land: [['', 'anyLand'], ['Polen', 'Polen'], ['Ungarn', 'Ungarn'], ['Tschechien', 'Tschechien']],
+    season: [['', 'anyTime'], ['spring', 'spring'], ['summer', 'summer'], ['autumn', 'autumn'], ['winter', 'winter']],
+    travel: [['auto', 't_auto', 't_auto_s'], ['shuttle', 't_shuttle', 't_shuttle_s'], ['flug', 't_flug', 't_flug_s']],
+    stay: [['revier', 's_revier', 's_revier_s'], ['naehe', 's_naehe', 's_naehe_s'], ['', 's_any', 's_any_s']],
+    art: [['', 'any'], ['Ansitzjagd', 'Ansitzjagd'], ['Pirschjagd', 'Pirschjagd'], ['Drückjagd', 'Drückjagd'], ['Treibjagd', 'Treibjagd']],
+    weapon: [['eigen', 'w_eigen'], ['leih', 'w_leih']],
+    guide: [['nein', 'gd_nein'], ['ja', 'gd_ja']],
+    trophy: [['', 'any'], ['ohne', 'tr_ohne'], ['1', 'tr_1'], ['2', 'tr_2'], ['3', 'tr_3']],
+    prep: [['none', 'p_none'], ['abkochen', 'p_abkochen'], ['brett', 'p_brett'], ['kopf', 'p_kopf']]
+  };
+  var WILD = [['Schwarzwild', 'keiler'], ['Rotwild', 'rothirsch-portrait'], ['Rehwild', 'rehbock-heide'], ['Niederwild', 'hase'], ['Fuchs', 'fuchs']];
+
+  /* which film each choice plays */
+  var VARIANTS = {
+    travel: { auto: 'bcar', shuttle: 'bshuttle', flug: 'bflight' },
+    stay:   { revier: 'hrev', naehe: 'hnear', '': 'hrev' },
+    inside: { revier: 'inrev', naehe: 'innear', '': 'inrev' }
+  };
+
+  var DEF = { lang: 'de', h: 2, g: 0, land: '', season: '', travel: 'auto', stay: 'revier', art: '', weapon: 'eigen', guide: 'nein', wild: '', trophy: '', prep: 'none' };
+  var state = Object.assign({}, DEF);
   var saved = null;
   try { saved = localStorage.getItem('snorrfox-lang'); } catch (e) {}
   if (saved === 'en' || saved === 'de') state.lang = saved;
   else if (/^en\b/i.test(navigator.language || '')) state.lang = 'en';
 
-  function label(group, v) {
-    var b = document.querySelector('[data-pick="' + group + '"] [data-v="' + v + '"]');
-    return b ? b.textContent : v;
-  }
-  function render() {
-    var d = T[state.lang];
-    document.documentElement.lang = state.lang;
-    document.title = d.title;
-    document.querySelectorAll('[data-i]').forEach(function (el) {
-      var k = el.getAttribute('data-i'); if (d[k] != null) el.textContent = d[k];
-    });
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang));
-    });
-    var persTxt = state.pers === 1 ? d.pers1 : d.persN.replace('{n}', state.pers);
-    document.getElementById('pers').textContent = persTxt;
-    document.querySelectorAll('[data-out]').forEach(function (el) {
-      var k = el.dataset.out;
-      el.textContent = k === 'pers' ? persTxt : k === 'stay' ? d['stay_' + state.stay] : label(k, state[k]);
-    });
-    var q = new URLSearchParams({ lang: state.lang, jagdart: state.art, wildart: state.wild, personen: state.pers, unterkunft: state.stay });
-    document.querySelectorAll('[data-find]').forEach(function (a) { a.href = SEARCH_URL ? SEARCH_URL + '?' + q.toString() : '#summary'; });
-    var sm = document.getElementById('summary');
-    if (!sm.hidden) sm.textContent = d.sumpre + ' ' + [label('wild', state.wild), label('art', state.art), persTxt, d['stay_' + state.stay]].join(' · ') + '. ' + d.sumpost;
-  }
-
-  document.querySelectorAll('[data-find]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (SEARCH_URL) return;
-      e.preventDefault();
-      var sm = document.getElementById('summary'); sm.hidden = false; render();
-      var mode = document.querySelector('[data-sc-mode]');
-      scrollTo({ top: mode.offsetTop + mode.offsetHeight - innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-  });
-  document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.lang = b.dataset.lang;
-      try { localStorage.setItem('snorrfox-lang', state.lang); } catch (e) {}
-      render(); relayout();
-    });
-  });
-  document.querySelectorAll('[data-pick]').forEach(function (g) {
-    var key = g.dataset.pick;
-    g.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-v]'); if (!b) return;
-      state[key] = b.dataset.v;
-      g.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      render();
-    });
-  });
-  document.querySelectorAll('[data-step]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.pers = Math.max(1, Math.min(8, state.pers + (+b.dataset.step))); render();
-    });
-  });
-
-  // ---- the Jagdtagebuch: scroll is the hunter's clock ----
-  var KEYS = [ [0, 292], [0.134, 310], [0.269, 341], [0.42, 418], [0.444, 425], [0.596, 444], [0.731, 451], [0.865, 1200], [1, 1210] ];
-  var clock = document.querySelector('.log__clock');
-  var items = [].slice.call(document.querySelectorAll('.log li'));
-  var root = document.querySelector('[data-sc-mode="worldflight"]');
-  var TOTAL = [].reduce.call(document.querySelectorAll('[data-sc-w]'), function (s, el) { return s + parseFloat(el.dataset.scW); }, 0);
-  function minutesAt(p) {
-    for (var i = 1; i < KEYS.length; i++) {
-      if (p <= KEYS[i][0]) {
-        var a = KEYS[i - 1], b = KEYS[i], f = (p - a[0]) / (b[0] - a[0]);
-        return a[1] + (b[1] - a[1]) * f;
-      }
+  var d = function () { return T[state.lang]; };
+  var fmt = function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
+  /* DOM helper: children are nodes or plain text (always set as text, never parsed) */
+  function el(tag, attrs) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i]; if (c == null) continue;
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
     }
+    return e;
+  }
+
+  /* ---- season → date window: the next time that season comes round ---- */
+  function seasonRange(key) {
+    if (!key) return { from: '', to: '' };
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
+    var spans = { spring: [3, 5], summer: [6, 8], autumn: [9, 11], winter: [12, 2] };
+    var s = spans[key], fromY = y, toY = y;
+    if (key === 'winter') { toY = y + 1; if (m <= 2) { fromY = y - 1; toY = y; } }
+    else if (m > s[1]) { fromY = toY = y + 1; }
+    var last = new Date(toY, s[1], 0).getDate();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var from = fromY + '-' + p(s[0]) + '-01';
+    var today = y + '-' + p(m) + '-' + p(now.getDate());
+    if (from < today) from = today;
+    return { from: from, to: toY + '-' + p(s[1]) + '-' + p(last) };
+  }
+
+  /* ---- the same filter the prototype's search uses, plus the scroll-only choices ---- */
+  function filterArgs() {
+    var r = seasonRange(state.season);
+    return { from: r.from, to: r.to, land: state.land, wild: state.wild, art: state.art, h: state.h, g: state.g, trophy: state.trophy,
+      waffe: state.weapon, anreise: state.travel, unterkunft: state.stay };
+  }
+  function matches() {
+    if (!window.RR || !RR.OFFERS) return null;
+    var f = filterArgs(), h = Number(f.h) || 1;
+    return RR.OFFERS.filter(function (o) {
+      return h <= o.capacity && (!f.land || o.land === f.land) && (!f.wild || o.wild.indexOf(f.wild) > -1) && (!f.art || o.art === f.art) &&
+        (!f.trophy || (f.trophy === 'ohne' ? o.kahl : o.trophyMax >= Number(f.trophy))) &&
+        (!f.from || o.end >= f.from) && (!f.to || o.start <= f.to) &&
+        (f.waffe !== 'leih' || o.rental) &&
+        (f.anreise !== 'shuttle' || o.travel.some(function (t) { return t.id === 'shuttle'; })) &&
+        (f.anreise !== 'flug' || o.travel.some(function (t) { return t.id === 'transfer'; })) &&
+        (f.unterkunft !== 'revier' || o.lodging.length > 0) && (f.unterkunft !== 'naehe' || !!o.stays);
+    });
+  }
+  function searchHref() {
+    var f = filterArgs(), q = new URLSearchParams();
+    ['from', 'to', 'land', 'wild', 'art', 'trophy'].forEach(function (k) { if (f[k]) q.set(k, f[k]); });
+    q.set('h', String(state.h)); q.set('g', String(Math.min(state.g, 4)));
+    if (state.stay) q.set('stay', '1');
+    if (state.travel !== 'auto') q.set('travel', '1');
+    q.set('waffe', state.weapon); q.set('fuehrer', state.guide); q.set('anreise', state.travel);
+    if (state.stay) q.set('unterkunft', state.stay);
+    q.set('praep', state.prep); q.set('lang', state.lang);
+    return SEARCH_URL + '?' + q.toString();
+  }
+
+  /* ---- build the choice controls ---- */
+  function buildChips() {
+    document.querySelectorAll('[data-pick]').forEach(function (g) {
+      var key = g.dataset.pick; g.replaceChildren();
+      if (key === 'wild') {
+        g.appendChild(el('button', { type: 'button', class: 'any', 'data-v': '' }, el('span', null, d().anyWild)));
+        WILD.forEach(function (w) {
+          g.appendChild(el('button', { type: 'button', 'data-v': w[0] },
+            el('img', { src: 'assets/wild/' + w[1] + '.webp', alt: '', loading: 'lazy', decoding: 'async' }), el('span', null, d()[w[0]])));
+        });
+      } else {
+        OPT[key].forEach(function (o) {
+          g.appendChild(el('button', { type: 'button', class: 'chip', 'data-v': o[0] }, d()[o[1]], o[2] ? el('small', null, d()[o[2]]) : null));
+        });
+      }
+    });
+  }
+  function labelOf(key, v) {
+    if (key === 'wild') return v ? d()[v] : d().anyWild;
+    var o = OPT[key].filter(function (x) { return x[0] === v; })[0];
+    return o ? d()[o[1]] : v;
+  }
+
+  /* ---- the car fills up ---- */
+  function renderCar() {
+    var seats = document.querySelectorAll('.car .seat'), total = state.h + state.g;
+    seats.forEach(function (s, i) { s.setAttribute('class', 'seat' + (i < state.h ? ' h' : i < total ? ' g' : '')); });
+    document.getElementById('o-h').textContent = fmt(d().hN, { n: state.h });
+    document.getElementById('o-g').textContent = state.g ? fmt(d().gN, { n: state.g }) : d().g0;
+    document.getElementById('extraCar').textContent = total > 5 ? fmt(d().moreCars, { n: 6 }) : '';
+    document.querySelector('[data-step="h:-1"]').disabled = state.h <= 1;
+    document.querySelector('[data-step="h:1"]').disabled = state.h >= 12;
+    document.querySelector('[data-step="g:-1"]').disabled = state.g <= 0;
+    document.querySelector('[data-step="g:1"]').disabled = state.g >= 4;
+  }
+
+  /* ---- the hunting log ---- */
+  var LOG = [
+    { at: 0.01, k: 'L_people', v: function () { return fmt(d().hN, { n: state.h }) + (state.g ? d().sep + fmt(d().gN, { n: state.g }) : ''); } },
+    { at: 0.09, k: 'L_where', v: function () { return (state.land ? d()[state.land] : d().anywhere) + d().sep + (state.season ? d()[state.season] : d().anytime); } },
+    { at: 0.15, k: 'L_travel', v: function () { return labelOf('travel', state.travel); } },
+    { at: 0.26, k: 'L_stay', v: function () { return labelOf('stay', state.stay); } },
+    { at: 0.40, k: 'L_gear', v: function () { return (state.art ? d()[state.art] : d().anyArt) + d().sep + labelOf('weapon', state.weapon) + (state.guide === 'ja' ? d().sep + d().gd_ja : ''); } },
+    { at: 0.67, k: 'L_wild', v: function () { return state.wild ? labelOf('wild', state.wild) : d().anyGame; } },
+    { at: 0.76, k: 'L_trophy', v: function () { return state.trophy ? labelOf('trophy', state.trophy) : d().anyTrophy; } },
+    { at: 0.91, k: 'L_prep', v: function () { return labelOf('prep', state.prep); } }
+  ];
+  var logList = document.getElementById('logList');
+  LOG.forEach(function (row) { row.li = el('li'); logList.appendChild(row.li); });
+
+  function countNode(n) {
+    var D = d(), tpl = n === 0 ? D.count0 : n === 1 ? D.count1 : D.countN, parts = tpl.split('{b}');
+    var frag = document.createDocumentFragment();
+    frag.appendChild(document.createTextNode(parts[0]));
+    frag.appendChild(el('b', null, n === 0 ? D.count0b : String(n)));
+    frag.appendChild(document.createTextNode(parts[1] || ''));
+    return frag;
+  }
+
+  function render() {
+    var D = d();
+    document.documentElement.lang = state.lang; document.title = D.title;
+    document.querySelectorAll('[data-i]').forEach(function (n) { var k = n.getAttribute('data-i'); if (D[k] != null) n.textContent = D[k]; });
+    document.querySelectorAll('[data-i-aria]').forEach(function (n) { n.setAttribute('aria-label', D[n.getAttribute('data-i-aria')]); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
+    document.querySelectorAll('[data-pick]').forEach(function (g) {
+      var key = g.dataset.pick;
+      g.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === state[key])); });
+    });
+    renderCar();
+    LOG.forEach(function (row) { row.li.replaceChildren(el('i', null, D[row.k]), el('span', null, el('b', null, row.v()))); });
+
+    var m = matches(), n = m ? m.length : null;
+    var cnt = document.getElementById('count');
+    if (n === null) cnt.replaceChildren(); else cnt.replaceChildren(countNode(n));
+    document.getElementById('findBig').textContent = n === 0 ? D.find0 : n === 1 ? D.find1 : fmt(D.findN, { n: n == null ? '' : n });
+    var zero = document.getElementById('zero'); zero.hidden = n !== 0; zero.textContent = D.zero;
+    var href = SEARCH_URL ? searchHref() : '#';
+    document.querySelectorAll('[data-find]').forEach(function (a) { a.href = href; });
+
+    var sum = document.getElementById('sum'); sum.replaceChildren();
+    LOG.forEach(function (row) { sum.appendChild(el('dt', null, D[row.k])); sum.appendChild(el('dd', null, row.v())); });
+
+    applyVariants();
+  }
+
+  /* ---- variant films: the engine drives the default clip, the page mirrors its playhead onto the chosen one ---- */
+  var mobileClip = matchMedia('(pointer: coarse), (max-width: 860px)').matches;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slots = [];
+  document.querySelectorAll('[data-variant]').forEach(function (seg) {
+    var base = seg.querySelector('video[data-sc-src]');
+    slots.push({ seg: seg, kind: seg.dataset.variant, base: base, poster: seg.querySelector('.sc-world__poster'), vids: {},
+      def: base.getAttribute('data-sc-src').replace(/^assets\/v-|\.mp4$/g, '') });
+  });
+  function variantName(kind) { return kind === 'travel' ? VARIANTS.travel[state.travel] : VARIANTS[kind][state.stay]; }
+  function applyVariants() {
+    slots.forEach(function (s) {
+      var name = variantName(s.kind);
+      var src = 'assets/p-' + name + '.webp';
+      if (s.poster.getAttribute('src') !== src) s.poster.setAttribute('src', src);
+      Object.keys(s.vids).forEach(function (k) { if (k !== name) s.vids[k].classList.remove('on'); });
+      s.active = null;
+      if (name === s.def || reduced) return;
+      var v = s.vids[name];
+      if (!v) {
+        v = el('video', { class: 'var', playsinline: '', preload: 'auto' });
+        v.muted = true;
+        v.addEventListener('loadeddata', function () { v.dataset.ready = '1'; });
+        v.src = 'assets/v-' + name + (mobileClip ? '-m' : '') + '.mp4';
+        s.seg.appendChild(v); s.vids[name] = v;
+      }
+      s.active = v;
+    });
+  }
+  (function mirror() {
+    slots.forEach(function (s) {
+      var v = s.active; if (!v) return;
+      var t = s.base.currentTime;
+      if (v.dataset.ready && Math.abs(v.currentTime - t) > 0.02) { try { v.currentTime = t; } catch (e) {} }
+      v.classList.toggle('on', !!v.dataset.ready);
+    });
+    requestAnimationFrame(mirror);
+  })();
+
+  /* ---- interaction ---- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pick] [data-v]');
+    if (b) { state[b.closest('[data-pick]').dataset.pick] = b.dataset.v; render(); return; }
+    var st = e.target.closest('[data-step]');
+    if (st) {
+      var p = st.dataset.step.split(':'), key = p[0], lim = key === 'h' ? [1, 12] : [0, 4];
+      state[key] = Math.max(lim[0], Math.min(lim[1], state[key] + Number(p[1]))); render(); return;
+    }
+    var f = e.target.closest('[data-find]');
+    if (f && !SEARCH_URL) { e.preventDefault(); var z = document.getElementById('zero'); z.hidden = false; z.textContent = d().noSearch; return; }
+    var l = e.target.closest('.lang button');
+    if (l) { state.lang = l.dataset.lang; try { localStorage.setItem('snorrfox-lang', state.lang); } catch (x) {} buildChips(); render(); relayout(); }
+  });
+  document.getElementById('restart').addEventListener('click', function () {
+    state = Object.assign({}, DEF, { lang: state.lang }); render();
+    scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  /* ---- scroll is the hunter's clock ---- */
+  var KEYS = [[0, 250], [0.116, 262], [0.225, 330], [0.333, 342], [0.422, 352], [0.512, 372], [0.628, 418], [0.729, 436], [0.818, 444], [0.907, 1180], [1, 1210]];
+  var clock = document.querySelector('.log__clock');
+  var root = document.querySelector('[data-sc-mode="worldflight"]');
+  var TOTAL = [].reduce.call(document.querySelectorAll('[data-sc-w]'), function (s, n) { return s + parseFloat(n.dataset.scW); }, 0);
+  function minutesAt(p) {
+    for (var i = 1; i < KEYS.length; i++) if (p <= KEYS[i][0]) { var a = KEYS[i - 1], b = KEYS[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); }
     return KEYS[KEYS.length - 1][1];
   }
-  var last = -1;
+  var lastM = -1;
   function tick() {
-    var vh = innerHeight || 1;
-    var t = (scrollY - root.offsetTop) / vh;
-    var p = Math.max(0, Math.min(1, t / TOTAL));
+    var p = Math.max(0, Math.min(1, ((scrollY - root.offsetTop) / (innerHeight || 1)) / TOTAL));
     var m = Math.round(minutesAt(p));
-    if (m !== last) {
-      last = m;
-      clock.textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-    }
+    if (m !== lastM) { lastM = m; clock.textContent = String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
     var cur = null;
-    items.forEach(function (li) {
-      var on = p >= parseFloat(li.dataset.at);
-      li.classList.toggle('on', on);
-      if (on) cur = li;
-    });
-    items.forEach(function (li) { li.classList.toggle('cur', li === cur); });
+    LOG.forEach(function (row) { var on = p >= row.at; row.li.classList.toggle('on', on); if (on) cur = row.li; });
+    LOG.forEach(function (row) { row.li.classList.toggle('cur', row.li === cur); });
   }
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', tick);
-
   function relayout() { dispatchEvent(new Event('resize')); }
   addEventListener('load', relayout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 
-  render();
+  buildChips(); render();
   window.__sc = ScrollCraft.mount(document); // also read by the verification harness
   tick();
 })();
