@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnorrFox · Ein Jagdtag, von der Anfahrt bis zum Feuer</title>
+<meta name="description" content="SnorrFox vermittelt Jagden, Jagdreisen und Begehungsscheine in ausgewählten Revieren.">
+<link rel="icon" href="assets/logo-current.png">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Archivo"; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Source Serif 4"; font-style: normal; font-display: swap; font-weight: 200 900;
+    src: url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2-variations"); }
+  @font-face { font-family: "Source Serif 4"; font-style: italic; font-display: swap; font-weight: 200 900;
+    src: url(fonts/source-serif-4-latin-wght-italic.woff2) format("woff2-variations"); }
+</style>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #111a14;
+    --sc-surface:    #1b281f;
+    --sc-ink:        #efe9da;
+    --sc-ink-soft:   #bdb59f;
+    --sc-accent:     #dca23a;
+    --sc-accent-ink: #1a1307;
+    --sc-font-display: "Archivo", system-ui, sans-serif;
+    --sc-font-text:    "Source Serif 4", Georgia, serif;
+    --log-w: clamp(15rem, 18vw, 17.5rem);
+  }
+  html { background: var(--sc-canvas); color: var(--sc-ink); }
+  body { margin: 0; font-family: var(--sc-font-text); }
+
+  /* ---------- bar ---------- */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 70;
+    display: flex; align-items: center; gap: 1.25rem;
+    padding: 1rem var(--sc-gutter);
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--sc-canvas) 72%, transparent), transparent);
+  }
+  .mark { display: flex; align-items: center; gap: .6rem; color: var(--sc-ink); text-decoration: none; }
+  .mark img { width: 34px; height: 34px; border-radius: 7px; }
+  .mark span { font: 800 1.05rem/1 var(--sc-font-display); font-stretch: 112%; letter-spacing: .01em; text-transform: uppercase; }
+  .bar__sp { flex: 1; }
+  .lang { display: flex; border: 1px solid var(--sc-hairline-strong); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    font: 700 .75rem/1 var(--sc-font-display); letter-spacing: .08em; padding: .55rem .8rem;
+    background: transparent; color: var(--sc-ink-soft); border: 0; cursor: pointer;
+    transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out);
+  }
+  .lang button[aria-pressed="true"] { background: var(--sc-ink); color: var(--sc-canvas); }
+  .cta {
+    display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap;
+    font: 750 .92rem/1 var(--sc-font-display); font-stretch: 105%; letter-spacing: .01em;
+    background: var(--sc-accent); color: var(--sc-accent-ink); text-decoration: none;
+    padding: .85rem 1.15rem; border-radius: 999px; border: 0; cursor: pointer;
+    box-shadow: 0 2px 6px hsl(30 60% 4% / .35), 0 10px 24px -10px hsl(30 60% 4% / .5);
+    transition: transform 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out);
+  }
+  .cta:hover { background: #e7b04a; }
+  .cta:active { transform: scale(.97); }
+  :focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+
+  /* ---------- copy ---------- */
+  .h {
+    font-family: var(--sc-font-display); font-weight: 860; font-stretch: 72%; font-variation-settings: 'wdth' 72;
+    text-transform: uppercase; line-height: .9; letter-spacing: -.01em; margin: 0;
+    text-wrap: balance;
+  }
+  .h--xl { font-size: clamp(3rem, 1.4rem + 5.6vw, 6.6rem); }
+  .h--lg { font-size: clamp(2.4rem, 1.3rem + 4.2vw, 5.2rem); }
+  .h--peak { font-size: clamp(3.4rem, 1.2rem + 8.6vw, 10rem); line-height: .86; }
+  .p { font-size: clamp(1.05rem, 1rem + .3vw, 1.3rem); line-height: 1.55; max-width: 34ch; margin: 1.1rem 0 0; color: var(--sc-ink); }
+  .p--soft { color: var(--sc-ink-soft); font-style: italic; }
+  .q { font-family: var(--sc-font-display); font-weight: 700; font-stretch: 100%; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); margin: 1.6rem 0 .6rem; }
+
+  .blk { position: absolute; max-width: min(40rem, 52vw); isolation: isolate; }
+  .blk::before { /* a scrim only where the type sits */
+    content: ""; position: absolute; z-index: -1; inset: -40% -35% -40% -25%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--sc-canvas) 74%, transparent) 30%, color-mix(in oklab, var(--sc-canvas) 40%, transparent) 70%, transparent);
+    pointer-events: none; }
+  .blk--lb { left: var(--sc-gutter); bottom: clamp(3rem, 12vh, 8rem); }
+  .blk--lt { left: var(--sc-gutter); top: clamp(6.5rem, 18vh, 11rem); }
+  .blk--peak { left: var(--sc-gutter); bottom: clamp(2.5rem, 8vh, 6rem); max-width: min(62rem, 70vw); }
+  .blk--peak::before { inset: -30% -20% -30% -15%; }
+  .blk--mid { left: var(--sc-gutter); top: 50%; translate: 0 -50%; }
+
+  .scrim-l { position: absolute; inset: 0; background:
+      linear-gradient(90deg, color-mix(in oklab, var(--sc-canvas) 78%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 46%, transparent) 34%, transparent 60%),
+      linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 55%, transparent), transparent 40%); }
+
+  /* choice chips */
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip {
+    font: 650 .95rem/1 var(--sc-font-display); font-stretch: 100%;
+    padding: .75rem 1rem; min-height: 44px; border-radius: 999px; cursor: pointer;
+    color: var(--sc-ink); background: color-mix(in oklab, var(--sc-canvas) 55%, transparent);
+    border: 1px solid color-mix(in oklab, var(--sc-ink) 28%, transparent);
+    backdrop-filter: blur(6px);
+    transition: background-color 150ms var(--sc-ease-out), border-color 150ms var(--sc-ease-out), transform 120ms var(--sc-ease-out);
+  }
+  .chip:hover { border-color: var(--sc-ink); }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--sc-ink); color: var(--sc-canvas); border-color: var(--sc-ink); }
+
+  .stepper { display: inline-flex; align-items: center; gap: .25rem; border: 1px solid color-mix(in oklab, var(--sc-ink) 28%, transparent); border-radius: 999px; padding: .2rem; background: color-mix(in oklab, var(--sc-canvas) 55%, transparent); }
+  .stepper button { width: 40px; height: 40px; border-radius: 999px; border: 0; background: transparent; color: var(--sc-ink); font: 700 1.2rem/1 var(--sc-font-display); cursor: pointer; }
+  .stepper button:hover { background: color-mix(in oklab, var(--sc-ink) 12%, transparent); }
+  .stepper output { min-width: 6.5rem; text-align: center; font: 650 .95rem/1 var(--sc-font-display); }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .final-cta { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
+  .final-cta .cta { font-size: 1.05rem; padding: 1.05rem 1.5rem; }
+  .summary { margin-top: 1rem; max-width: 40ch; font-size: 1rem; }
+  .final-cta small { color: var(--sc-ink-soft); font-size: .95rem; font-style: italic; max-width: 26ch; line-height: 1.4; }
+
+  /* ---------- signature: the Jagdtagebuch ---------- */
+  .log {
+    position: fixed; z-index: 40; right: clamp(1rem, 2vw, 2rem); bottom: clamp(1rem, 4vh, 2.5rem);
+    width: var(--log-w); padding: 1.3rem 1.3rem 1.1rem;
+    background: #e9e1cc; color: #2a2417; border-radius: 3px;
+    box-shadow: 0 1px 2px hsl(30 40% 5% / .35), 0 18px 40px -14px hsl(30 40% 5% / .7);
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0 1.62rem, hsl(150 25% 30% / .16) 1.62rem calc(1.62rem + 1px)),
+      radial-gradient(120% 80% at 0% 0%, hsl(40 40% 96% / .5), transparent 60%);
+    rotate: -1deg;
+  }
+  .log__clock { font-variation-settings: 'wdth' 80; }
+  .log::before { /* elastic band */
+    content: ""; position: absolute; top: -4px; bottom: -4px; right: 2.1rem; width: 7px; border-radius: 3px;
+    background: #2f4a36; box-shadow: inset 0 0 0 1px hsl(0 0% 0% / .15);
+  }
+  .log__hd { display: flex; justify-content: space-between; align-items: baseline; padding-right: 1.6rem; }
+  .log__ttl { font: 800 .72rem/1 var(--sc-font-display); letter-spacing: .16em; text-transform: uppercase; color: #5a4f36; }
+  .log__clock { font: 820 2.6rem/1 var(--sc-font-display); font-stretch: 82%; font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: #1f2a20; margin: .55rem 0 .7rem; }
+  .log ol { list-style: none; margin: 0; padding: 0 1.5rem 0 0; }
+  .log li {
+    display: grid; grid-template-columns: 2.6rem 1fr; gap: .35rem;
+    font: italic 400 .98rem/1.62rem var(--sc-font-text); min-height: 1.62rem;
+    clip-path: inset(0 100% 0 0); transition: clip-path 900ms var(--sc-ease-out);
+  }
+  .log li.on { clip-path: inset(0 0 0 0); }
+  .log li time { font: 700 .78rem/1.62rem var(--sc-font-display); font-variant-numeric: tabular-nums; color: #7b6a45; font-style: normal; }
+  .log li b { font-weight: 600; color: #7a4d0c; }
+  .log li.peak span { text-decoration: underline; text-decoration-color: #c88d22; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .bar { gap: .6rem; padding: .7rem 1rem; }
+    .mark span { display: none; }
+    .bar .cta { padding: .7rem .9rem; font-size: .85rem; }
+    .blk, .blk--peak { max-width: none; left: 1.15rem; right: 1.15rem; }
+    .blk--lt, .blk--peak { top: auto; bottom: 7.5rem; }
+    .blk--lb { bottom: 7.5rem; }
+    .blk--mid { top: auto; bottom: 7.5rem; translate: none; }
+    .h--xl { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+    .h--lg { font-size: clamp(2.2rem, 9.5vw, 3rem); }
+    .h--peak { font-size: clamp(2.9rem, 13vw, 4rem); }
+    .p { font-size: 1.02rem; }
+    .scrim-l { background: linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 92%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 70%, transparent) 38%, transparent 66%); }
+    /* the log becomes a slim strip at the foot of the screen */
+    .log { top: auto; bottom: .8rem; left: .8rem; right: .8rem; width: auto; translate: none; rotate: none;
+      padding: .55rem .9rem; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; }
+    .log::before { display: none; }
+    .log__hd { display: contents; }
+    .log__ttl { display: none; }
+    .log__clock { font-size: 1.6rem; margin: 0; }
+    .log ol { height: 1.62rem; overflow: hidden; position: relative; }
+    .log li { position: absolute; inset: 0; opacity: 0; transition: opacity 300ms var(--sc-ease-out); clip-path: none; grid-template-columns: 1fr; }
+    .log li time { display: none; }
+    .log li.cur { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .log li { transition: none; } }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#" aria-label="SnorrFox"><img src="assets/logo-current.png" alt=""><span>SnorrFox</span></a>
+  <div class="bar__sp"></div>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">DE</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="cta" href="#" data-find><span data-i="cta">Revier finden</span></a>
+</header>
+
+<div data-sc-mode="worldflight" role="main" data-sc-seam="0.16" data-sc-lerp="0.12">
+
+  <div data-sc-world>
+    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Ankunft">
+      <img class="sc-world__poster" src="assets/p1.webp" alt="" decoding="async">
+      <video data-sc-src="assets/leg1.mp4" data-sc-src-mobile="assets/leg1-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Ausrüstung">
+      <img class="sc-world__poster" src="assets/p2.webp" alt="" decoding="async">
+      <video data-sc-src="assets/leg2.mp4" data-sc-src-mobile="assets/leg2-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.5" data-sc-linger="0.3" data-sc-waypoint="Morgen">
+      <img class="sc-world__poster" src="assets/p3.webp" alt="" decoding="async">
+      <video data-sc-src="assets/leg3.mp4" data-sc-src-mobile="assets/leg3-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.3" data-sc-waypoint="Wildart">
+      <img class="sc-world__poster" src="assets/p4.webp" alt="" decoding="async">
+      <video data-sc-src="assets/leg4.mp4" data-sc-src-mobile="assets/leg4-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Moment">
+      <img class="sc-world__poster" src="assets/p5.webp" alt="" decoding="async">
+      <video data-sc-src="assets/leg5.mp4" data-sc-src-mobile="assets/leg5-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Ankommen">
+      <img class="sc-world__poster" src="assets/p6.webp" alt="" decoding="async">
+      <video data-sc-src="assets/leg6.mp4" data-sc-src-mobile="assets/leg6-m.mp4" muted playsinline></video>
+    </div>
+    <div data-sc-segment data-sc-w="1.15" data-sc-waypoint="Abend">
+      <img class="sc-world__poster" src="assets/p7.webp" alt="" decoding="async">
+      <video data-sc-src="assets/leg7.mp4" data-sc-src-mobile="assets/leg7-m.mp4" muted playsinline></video>
+    </div>
+  </div>
+
+  <div data-sc-world-copy>
+    <div class="sc-world__scrim scrim-l"></div>
+
+    <div class="blk blk--lb" data-sc-copy data-sc-window="hero">
+      <h1 class="h h--xl" data-i="h1">Ein Jagdtag beginnt im Dunkeln.</h1>
+      <p class="p" data-i="h1p">SnorrFox vermittelt Jagden, Jagdreisen und Begehungsscheine in ausgewählten Revieren. Hier ist ein ganzer Tag davon, von der Anfahrt bis zum Feuer am Abend.</p>
+    </div>
+
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.095 0.255">
+      <h2 class="h h--lg" data-i="eq">Alles liegt bereit.</h2>
+      <p class="q" id="q-art" data-i="eqq">Wie willst du jagen?</p>
+      <div class="chips" role="group" aria-labelledby="q-art" data-pick="art">
+        <button type="button" class="chip" data-v="ansitz" aria-pressed="true" data-i="art_ansitz">Ansitz</button>
+        <button type="button" class="chip" data-v="pirsch" aria-pressed="false" data-i="art_pirsch">Pirsch</button>
+        <button type="button" class="chip" data-v="drueckjagd" aria-pressed="false" data-i="art_drueck">Drückjagd</button>
+      </div>
+    </div>
+
+    <div class="blk blk--lb" data-sc-copy data-sc-window="0.275 0.345">
+      <p class="p p--soft" data-i="pirsch">Zwanzig Minuten vor Sonnenaufgang. Ab hier kein Wort mehr.</p>
+    </div>
+
+    <div class="blk blk--peak" data-sc-copy data-sc-window="0.385 0.49 0.25 0.3">
+      <h2 class="h h--peak" data-i="peak">Und dann kommt der Morgen.</h2>
+      <p class="p p--soft" data-i="peakp">Dafür fährt man um vier los.</p>
+    </div>
+
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.50 0.595">
+      <h2 class="h h--lg" data-i="wild">Was steht heute?</h2>
+      <p class="q" id="q-wild" data-i="wildq">Deine Wildart</p>
+      <div class="chips" role="group" aria-labelledby="q-wild" data-pick="wild">
+        <button type="button" class="chip" data-v="rotwild" aria-pressed="true" data-i="w_rot">Rothirsch</button>
+        <button type="button" class="chip" data-v="rehwild" aria-pressed="false" data-i="w_reh">Rehbock</button>
+        <button type="button" class="chip" data-v="schwarzwild" aria-pressed="false" data-i="w_sau">Schwarzwild</button>
+        <button type="button" class="chip" data-v="gamswild" aria-pressed="false" data-i="w_gams">Gams</button>
+      </div>
+    </div>
+
+    <div class="blk blk--mid" data-sc-copy data-sc-window="0.61 0.72">
+      <h2 class="h h--lg" data-i="mom">Ruhig atmen.</h2>
+      <p class="p" data-i="momp">Der Moment gehört dir. Revier, Termin und Unterkunft haben wir vorher geklärt.</p>
+    </div>
+
+    <div class="blk blk--lt" data-sc-copy data-sc-window="0.885 1 0.3 0">
+      <h2 class="h h--lg" data-i="fin">Abends, wenn der Ofen knackt.</h2>
+      <p class="q" data-i="finq">Wer kommt mit, wo schlaft ihr?</p>
+      <div class="row">
+        <div class="stepper" role="group" aria-label="Personen">
+          <button type="button" data-step="-1" aria-label="weniger">−</button>
+          <output id="pers" aria-live="polite"></output>
+          <button type="button" data-step="1" aria-label="mehr">+</button>
+        </div>
+        <div class="chips" role="group" aria-label="Unterkunft" data-pick="stay">
+          <button type="button" class="chip" data-v="revier" aria-pressed="true" data-i="s_rev">Im Revier</button>
+          <button type="button" class="chip" data-v="naehe" aria-pressed="false" data-i="s_near">In der Nähe</button>
+        </div>
+      </div>
+      <div class="final-cta">
+        <a class="cta" href="#" data-find><span data-i="cta">Revier finden</span></a>
+        <small data-i="finsm">Auch Dauerjagden: Begehungsscheine in Revieren in deiner Gegend.</small>
+      </div>
+      <p class="p p--soft summary" id="summary" aria-live="polite" hidden></p>
+    </div>
+  </div>
+
+  <div data-sc-spacer aria-hidden="true"></div>
+</div>
+
+<aside class="log" aria-label="Jagdtagebuch">
+  <div class="log__hd">
+    <span class="log__ttl" data-i="logt">Jagdtagebuch</span>
+  </div>
+  <div class="log__clock" aria-hidden="true">04:52</div>
+  <ol>
+    <li data-at="0.01"><time>04:52</time><span data-i="l1">Ankunft am Revier</span></li>
+    <li data-at="0.17"><time>05:10</time><span><span data-i="l2">Ausrüstung:</span> <b data-out="art"></b></span></li>
+    <li data-at="0.28"><time>05:41</time><span data-i="l3">Pirsch zum Hochsitz</span></li>
+    <li data-at="0.41" class="peak"><time>06:58</time><span data-i="l4">Sonnenaufgang</span></li>
+    <li data-at="0.52"><time>07:16</time><span><span data-i="l5">Anblick:</span> <b data-out="wild"></b></span></li>
+    <li data-at="0.63"><time>07:24</time><span data-i="l6">Ruhe. Atmen.</span></li>
+    <li data-at="0.90"><time>20:10</time><span><b data-out="pers"></b>, <b data-out="stay"></b></span></li>
+  </ol>
+</aside>
+
+<script src="scrollcraft.js"></script>
+<script>
+(function () {
+  // Where "Revier finden" goes. Replace with the search page of the prototype.
+  // Empty until the platform's search page exists: the button then shows the assembled search.
+  var SEARCH_URL = '';
+
+  var T = {
+    de: {
+      cta: 'Revier finden',
+      h1: 'Ein Jagdtag beginnt im Dunkeln.',
+      h1p: 'SnorrFox vermittelt Jagden, Jagdreisen und Begehungsscheine in ausgewählten Revieren. Hier ist ein ganzer Tag davon, von der Anfahrt bis zum Feuer am Abend.',
+      eq: 'Alles liegt bereit.', eqq: 'Wie willst du jagen?',
+      art_ansitz: 'Ansitz', art_pirsch: 'Pirsch', art_drueck: 'Drückjagd',
+      pirsch: 'Zwanzig Minuten vor Sonnenaufgang. Ab hier kein Wort mehr.',
+      peak: 'Und dann kommt der Morgen.', peakp: 'Dafür fährt man um vier los.',
+      wild: 'Was steht heute?', wildq: 'Deine Wildart',
+      w_rot: 'Rothirsch', w_reh: 'Rehbock', w_sau: 'Schwarzwild', w_gams: 'Gams',
+      mom: 'Ruhig atmen.', momp: 'Der Moment gehört dir. Revier, Termin und Unterkunft haben wir vorher geklärt.',
+      fin: 'Abends, wenn der Ofen knackt.', finq: 'Wer kommt mit, wo schlaft ihr?',
+      s_rev: 'Im Revier', s_near: 'In der Nähe',
+      finsm: 'Auch Dauerjagden: Begehungsscheine in Revieren in deiner Gegend.',
+      logt: 'Jagdtagebuch',
+      l1: 'Ankunft am Revier', l2: 'Ausrüstung:', l3: 'Pirsch zum Hochsitz', l4: 'Sonnenaufgang',
+      l5: 'Anblick:', l6: 'Ruhe. Atmen.',
+      pers1: '1 Jäger', persN: '{n} Jäger',
+      stay_revier: 'Unterkunft im Revier', stay_naehe: 'Unterkunft in der Nähe',
+      title: 'SnorrFox · Ein Jagdtag, von der Anfahrt bis zum Feuer',
+      sumpre: 'Deine Suche:', sumpost: 'Die Revier-Suche wird gerade mit der Plattform verknüpft.'
+    },
+    en: {
+      cta: 'Find a hunt',
+      h1: 'A hunting day starts in the dark.',
+      h1p: 'SnorrFox arranges hunts, hunting trips and season permits on hand-picked estates. This is one whole day of it, from the drive in to the fire at night.',
+      eq: 'Everything’s laid out.', eqq: 'How do you want to hunt?',
+      art_ansitz: 'High seat', art_pirsch: 'Stalking', art_drueck: 'Driven hunt',
+      pirsch: 'Twenty minutes before sunrise. Not another word from here.',
+      peak: 'And then the morning comes.', peakp: 'This is why you leave at four.',
+      wild: 'What’s out there today?', wildq: 'Your game',
+      w_rot: 'Red stag', w_reh: 'Roe buck', w_sau: 'Wild boar', w_gams: 'Chamois',
+      mom: 'Breathe. Steady.', momp: 'The moment is yours. The estate, the dates and the bed were settled before.',
+      fin: 'At night, when the stove crackles.', finq: 'Who’s coming, where do you sleep?',
+      s_rev: 'On the estate', s_near: 'Nearby',
+      finsm: 'Season permits too: long-term hunting rights on estates near you.',
+      logt: 'Hunting log',
+      l1: 'Arrived at the estate', l2: 'Gear:', l3: 'Walked to the high seat', l4: 'Sunrise',
+      l5: 'Sighted:', l6: 'Quiet. Breathe.',
+      pers1: '1 hunter', persN: '{n} hunters',
+      stay_revier: 'staying on the estate', stay_naehe: 'staying nearby',
+      title: 'SnorrFox · A hunting day, from the drive in to the fire',
+      sumpre: 'Your search:', sumpost: 'The estate search is being connected to the platform.'
+    }
+  };
+
+  var state = { lang: 'de', art: 'ansitz', wild: 'rotwild', stay: 'revier', pers: 2 };
+  var saved = null;
+  try { saved = localStorage.getItem('snorrfox-lang'); } catch (e) {}
+  if (saved === 'en' || saved === 'de') state.lang = saved;
+  else if (/^en\b/i.test(navigator.language || '')) state.lang = 'en';
+
+  function label(group, v) {
+    var b = document.querySelector('[data-pick="' + group + '"] [data-v="' + v + '"]');
+    return b ? b.textContent : v;
+  }
+  function render() {
+    var d = T[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = d.title;
+    document.querySelectorAll('[data-i]').forEach(function (el) {
+      var k = el.getAttribute('data-i'); if (d[k] != null) el.textContent = d[k];
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang));
+    });
+    var persTxt = state.pers === 1 ? d.pers1 : d.persN.replace('{n}', state.pers);
+    document.getElementById('pers').textContent = persTxt;
+    document.querySelectorAll('[data-out]').forEach(function (el) {
+      var k = el.dataset.out;
+      el.textContent = k === 'pers' ? persTxt : k === 'stay' ? d['stay_' + state.stay] : label(k, state[k]);
+    });
+    var q = new URLSearchParams({ lang: state.lang, jagdart: state.art, wildart: state.wild, personen: state.pers, unterkunft: state.stay });
+    document.querySelectorAll('[data-find]').forEach(function (a) { a.href = SEARCH_URL ? SEARCH_URL + '?' + q.toString() : '#summary'; });
+    var sm = document.getElementById('summary');
+    if (!sm.hidden) sm.textContent = d.sumpre + ' ' + [label('wild', state.wild), label('art', state.art), persTxt, d['stay_' + state.stay]].join(' · ') + '. ' + d.sumpost;
+  }
+
+  document.querySelectorAll('[data-find]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (SEARCH_URL) return;
+      e.preventDefault();
+      var sm = document.getElementById('summary'); sm.hidden = false; render();
+      var mode = document.querySelector('[data-sc-mode]');
+      scrollTo({ top: mode.offsetTop + mode.offsetHeight - innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.lang = b.dataset.lang;
+      try { localStorage.setItem('snorrfox-lang', state.lang); } catch (e) {}
+      render(); relayout();
+    });
+  });
+  document.querySelectorAll('[data-pick]').forEach(function (g) {
+    var key = g.dataset.pick;
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-v]'); if (!b) return;
+      state[key] = b.dataset.v;
+      g.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  document.querySelectorAll('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.pers = Math.max(1, Math.min(8, state.pers + (+b.dataset.step))); render();
+    });
+  });
+
+  // ---- the Jagdtagebuch: scroll is the hunter's clock ----
+  var KEYS = [ [0, 292], [0.134, 310], [0.269, 341], [0.42, 418], [0.444, 425], [0.596, 444], [0.731, 451], [0.865, 1200], [1, 1210] ];
+  var clock = document.querySelector('.log__clock');
+  var items = [].slice.call(document.querySelectorAll('.log li'));
+  var root = document.querySelector('[data-sc-mode="worldflight"]');
+  var TOTAL = [].reduce.call(document.querySelectorAll('[data-sc-w]'), function (s, el) { return s + parseFloat(el.dataset.scW); }, 0);
+  function minutesAt(p) {
+    for (var i = 1; i < KEYS.length; i++) {
+      if (p <= KEYS[i][0]) {
+        var a = KEYS[i - 1], b = KEYS[i], f = (p - a[0]) / (b[0] - a[0]);
+        return a[1] + (b[1] - a[1]) * f;
+      }
+    }
+    return KEYS[KEYS.length - 1][1];
+  }
+  var last = -1;
+  function tick() {
+    var vh = innerHeight || 1;
+    var t = (scrollY - root.offsetTop) / vh;
+    var p = Math.max(0, Math.min(1, t / TOTAL));
+    var m = Math.round(minutesAt(p));
+    if (m !== last) {
+      last = m;
+      clock.textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    }
+    var cur = null;
+    items.forEach(function (li) {
+      var on = p >= parseFloat(li.dataset.at);
+      li.classList.toggle('on', on);
+      if (on) cur = li;
+    });
+    items.forEach(function (li) { li.classList.toggle('cur', li === cur); });
+  }
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', tick);
+
+  function relayout() { dispatchEvent(new Event('resize')); }
+  addEventListener('load', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+  render();
+  window.__sc = ScrollCraft.mount(document); // also read by the verification harness
+  tick();
+})();
+</script>
+</body>
+</html>
